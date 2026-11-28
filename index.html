@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101b19" />
+  <title>Citadel of Ash — Tabletop Defense</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./styles-next.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand"><span class="sigil">✦</span><div><strong>CITADEL OF ASH</strong><small>THE BORDERLANDS · YEAR 843</small></div></div>
+    <div class="phase"><i></i><span id="phaseText">THE FRONTIER IS QUIET</span></div>
+    <div class="top-actions"><button id="soundBtn" class="icon-btn" title="Toggle sound">♫</button><button id="helpBtn" class="icon-btn" title="Controls">?</button></div>
+  </header>
+  <main class="hud">
+    <section class="left-rail">
+      <div class="resource-card"><div class="resource-icon coin">◈</div><div><small>GOLD</small><b id="gold">180</b></div><span class="resource-plus">+</span></div>
+      <div class="resource-card"><div class="resource-icon wood">⌁</div><div><small>TIMBER</small><b id="wood">90</b></div><span class="resource-plus">+</span></div>
+      <div class="resource-card"><div class="resource-icon food">✦</div><div><small>HONOR</small><b id="honor">0</b></div><span class="resource-plus">+</span></div>
+      <div class="objective"><small>YOUR CHARGE</small><b>Hold the old road</b><p>Keep the keep standing through the coming raids.</p><div class="keep-health"><span>KEEP INTEGRITY</span><b id="keepHealth">100%</b><div class="healthbar"><i id="healthFill"></i></div></div></div>
+      <div class="hint"><span>⌖</span> Click to select · Shift-click to form a squad · click a destination to move.</div>
+    </section>
+    <section class="right-rail">
+      <div class="wave-card"><div class="wave-heading"><span>RAID</span><b id="waveNumber">01</b><span class="wave-status" id="waveStatus">PREPARING</span></div><div class="wave-timer"><div class="timer-ring"><span id="countdown">25</span></div><div><small>NEXT ARRIVAL</small><b id="waveLabel">Scouts on the road</b></div></div><div class="wave-progress"><i id="waveProgress"></i></div></div>
+      <div class="roster"><small>GARRISON <b id="garrisonCount">3</b></small><div class="roster-row"><span>⚔</span> <b id="rosterInfantry">3</b> Infantry <em>READY</em></div><div class="roster-row"><span>♜</span> <b id="rosterArchers">0</b> Archers <em>RANGED</em></div><div class="roster-row"><span>⟡</span> <b id="rosterSpears">0</b> Spearmen <em>PIKE LINE</em></div></div>
+      <div class="unit-card" id="unitCard" hidden><small>SELECTED SQUAD</small><b id="unitName">Garrison</b><span id="unitDetails">Choose a unit</span><div class="unit-health"><i id="unitHealthFill"></i></div></div>
+      <div class="feed" id="feed"><div class="feed-title">FIELD REPORT <span>LIVE</span></div><div class="feed-line">A new frontier awaits your command.</div></div>
+    </section>
+  </main>
+  <footer class="bottom-ui">
+    <div class="build-menu"><div class="menu-title"><span>BUILD & RECRUIT</span><small>SELECT TO PLACE ON THE FIELD</small></div>
+      <button class="build-item active" data-build="select"><span class="build-art select-art">⌖</span><span><b>Command</b><small>Move garrison</small></span><kbd>1</kbd></button>
+      <button class="build-item" data-build="wall"><span class="build-art wall-art">▦</span><span><b>Palisade</b><small>40 timber</small></span><kbd>2</kbd></button>
+      <button class="build-item" data-build="stonewall"><span class="build-art wall-art">⬟</span><span><b>Stone wall</b><small>70 timber · 20 gold</small></span><kbd>3</kbd></button>
+      <button class="build-item" data-build="tower"><span class="build-art tower-art">♜</span><span><b>Watchtower</b><small>65 timber · 35 gold</small></span><kbd>4</kbd></button>
+      <button class="build-item" data-build="archer"><span class="build-art archer-art">➶</span><span><b>Recruit archer</b><small>55 gold</small></span><kbd>5</kbd></button>
+      <button class="build-item" data-build="soldier"><span class="build-art soldier-art">⚔</span><span><b>Recruit guard</b><small>45 gold</small></span><kbd>6</kbd></button>
+      <button class="build-item" data-build="trap"><span class="build-art trap-art">✣</span><span><b>Spike trap</b><small>25 timber</small></span><kbd>7</kbd></button>
+      <button class="build-item" data-build="spearman"><span class="build-art spear-art">⟡</span><span><b>Recruit spearman</b><small>65 gold</small></span><kbd>8</kbd></button>
+      <button class="build-item locked" data-build="veteran" id="veteranItem"><span class="build-art veteran-art">♛</span><span><b>Veteran knight</b><small id="veteranCost">Unlock at raid 2</small></span><kbd>9</kbd></button>
+    </div>
+    <div class="bottom-actions"><button id="collectBtn" class="collect-btn"><span>✧</span><div><b>Gather supplies</b><small>+25 gold · +15 timber</small></div></button><button id="abilityBtn" class="ability-btn"><span>✴</span><div><b>Wrist flare</b><small id="abilityStatus">Ready · costs 8 honor</small></div></button><button id="waveBtn" class="wave-btn"><span>⚑</span><div><b>Call the raid</b><small>Begin wave 1</small></div></button><button id="xrBtn" class="xr-btn" hidden>◉ Enter mixed reality</button><button id="vrBtn" class="xr-btn" hidden>◉ Enter VR</button></div>
+  </footer>
+  <aside class="guide-card" id="guideCard"><span class="guide-icon">✧</span><div><b>MOSS THE WARDEN WISP</b><p id="guideText">Welcome, commander. Gather supplies, then place a defense beside the old road.</p></div><button id="guideDismiss" aria-label="Dismiss guide">×</button></aside>
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal-backdrop" hidden><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-crest">✦</div><h2>Command the frontier</h2><p>Build a defense, direct your garrison, and hold the old road against the raiders.</p><div class="help-grid"><div><kbd>1–9</kbd><span>Choose a shop item</span></div><div><kbd>SHIFT + CLICK</kbd><span>Add soldiers to your squad</span></div><div><kbd>CLICK</kbd><span>Select, move or place</span></div><div><kbd>DRAG / WHEEL</kbd><span>Orbit or zoom the diorama</span></div></div><button class="primary" id="startBtn">LET THE WATCH BEGIN</button></div></div>
+  <div id="endScreen" class="modal-backdrop" hidden><div class="modal"><div class="modal-crest">⚑</div><h2 id="endTitle">The keep stands</h2><p id="endCopy"></p><button class="primary" id="restartBtn">RETURN TO THE FRONTIER</button></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
